@@ -39,3 +39,14 @@ exports.relatorio = (id, professorId) => {
   ).all(id);
   return { disciplina: { ...disciplina }, alunos, aulas };
 };
+
+/** Alunos cadastrados que ainda não estão matriculados nesta disciplina. */
+
+exports.alunosDisponiveis = (id, professorId) => {
+  const disciplina = doProfessor(id, professorId);
+  return db.prepare(
+    `SELECT id,nome,email,matricula FROM users
+     WHERE papel='aluno' AND id NOT IN (SELECT aluno_id FROM matriculas WHERE disciplina_id=?)
+     ORDER BY nome`
+  ).all(disciplina.id);
+};

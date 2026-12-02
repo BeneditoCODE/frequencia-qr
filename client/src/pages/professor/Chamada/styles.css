@@ -10,3 +10,6 @@
 .qr-panel small { display: block; color: #D5E2FB; margin-top: 10px; }
 .qr-panel:fullscreen { display: grid; place-content: center; border-radius: 0; } .qr-panel:fullscreen .qr-box { transform: scale(1.5); margin: 90px; } .qr-panel:fullscreen .qr-fs { display: none; }
 .counter { font-family: var(--font-d); font-weight: 800; font-size: 40px; line-height: 1; color: var(--blue); } .counter span { font-size: 20px; color: var(--slate); }
+.grid.cols-3 svg {
+  color: #ffffff !important;
+}

@@ -16,6 +16,10 @@ CREATE TABLE IF NOT EXISTS presencas(
   registrado_em TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(aula_id, aluno_id));
 CREATE TABLE IF NOT EXISTS sessoes(
   token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), criado_em TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS convites(
+  token TEXT PRIMARY KEY, disciplina_id INTEGER NOT NULL REFERENCES disciplinas(id),
+  criado_em TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_aulas_disc ON aulas(disciplina_id);
 CREATE INDEX IF NOT EXISTS idx_mat_aluno ON matriculas(aluno_id);
+CREATE INDEX IF NOT EXISTS idx_convites_disc ON convites(disciplina_id);
 `;

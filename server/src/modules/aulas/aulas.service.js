@@ -39,3 +39,19 @@ exports.encerrar = (id, professorId) => {
   db.prepare('UPDATE aulas SET aberta=0, fim=CURRENT_TIMESTAMP WHERE id=?').run(id);
   return { ok: true };
 };
+
+/** Professor marca (ou desmarca) a presença de um aluno, inclusive depois de encerrar a chamada. */
+exports.marcarPresenca = (id, professorId, { aluno_id, presente } = {}) => {
+  const aula = doProfessor(id, professorId);
+  const alunoId = Number(aluno_id);
+  if (!Number.isInteger(alunoId) || alunoId <= 0) fail('Aluno inválido.');
+  const matriculado = db.prepare('SELECT 1 FROM matriculas WHERE disciplina_id=? AND aluno_id=?')
+    .get(aula.disciplina_id, alunoId);
+  if (!matriculado) fail('Este aluno não está matriculado nesta disciplina.', 404);
+  if (presente === true) {
+    db.prepare('INSERT OR IGNORE INTO presencas(aula_id,aluno_id,manual) VALUES(?,?,1)').run(aula.id, alunoId);
+  } else {
+    db.prepare('DELETE FROM presencas WHERE aula_id=? AND aluno_id=?').run(aula.id, alunoId);
+  }
+  return { ok: true };
+};

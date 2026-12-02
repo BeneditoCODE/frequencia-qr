@@ -1,0 +1,85 @@
+/* Ícones brancos: os que eram cinza ficam brancos sobre fundo em gradiente (legibilidade) */
+.icon-chip {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 8px 16px -10px var(--blue);
+  flex: none;
+}
+
+/* Botões de ícone (cabeçalhos, voltar, remover) */
+.icon-btn {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 20px -12px var(--blue);
+}
+.icon-btn:hover {
+  background: var(--grad);
+  color: #fff;
+  filter: brightness(1.12);
+}
+
+/* Campos de formulário */
+.input-box > svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--grad);
+  color: #fff;
+}
+
+/* Abas de perfil (Login / Cadastro) */
+.seg button svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--grad);
+  color: #fff;
+}
+
+/* Cartões de modo de leitura */
+.mode > svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--grad);
+  color: #fff;
+}
+
+/* Menu lateral do professor (fundo escuro) */
+.sidebar nav a svg {
+  color: #fff;
+}
+
+/* Barra inferior do aluno: escura, com ícones brancos */
+.tabbar {
+  background: var(--grad-dark);
+  border-color: transparent;
+  box-shadow: 0 24px 48px -16px #142d4d99;
+}
+.tabbar a {
+  color: #c9d6ea;
+}
+.tabbar a svg {
+  color: #fff;
+}
+.tabbar a.active {
+  color: #fff;
+  background: #ffffff1f;
+}
+.tabbar a.fab {
+  color: #c9d6ea;
+}
+.tabbar a.fab.active {
+  color: #c9d6ea;
+  background: none;
+}
+.tabbar a.fab span {
+  border-color: #142d4d;
+}

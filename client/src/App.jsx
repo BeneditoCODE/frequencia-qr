@@ -1,19 +1,20 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import ProtectedRoute, { RootRedirect } from './routes/ProtectedRoute';
-import AuthLayout from './layouts/AuthLayout';
-import ProfessorLayout from './layouts/ProfessorLayout';
-import StudentLayout from './layouts/StudentLayout';
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
-import ProfDashboard from './pages/professor/Dashboard';
-import ProfDisciplinas from './pages/professor/Disciplinas';
-import DisciplinaDetalhe from './pages/professor/DisciplinaDetalhe';
-import Chamada from './pages/professor/Chamada';
-import AlunoInicio from './pages/student/Inicio';
-import AlunoDisciplinas from './pages/student/Disciplinas';
-import Registrar from './pages/student/Registrar';
-import Historico from './pages/student/Historico';
-import Perfil from './pages/profile/Perfil';
+import { Navigate, Route, Routes } from "react-router-dom";
+import ProtectedRoute, { RootRedirect } from "./routes/ProtectedRoute";
+import AuthLayout from "./layouts/AuthLayout";
+import ProfessorLayout from "./layouts/ProfessorLayout";
+import StudentLayout from "./layouts/StudentLayout";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import Convite from "./pages/convite";
+import ProfDashboard from "./pages/professor/Dashboard";
+import ProfDisciplinas from "./pages/professor/Disciplinas";
+import DisciplinaDetalhe from "./pages/professor/DisciplinaDetalhe";
+import Chamada from "./pages/professor/Chamada";
+import AlunoInicio from "./pages/student/Inicio";
+import AlunoDisciplinas from "./pages/student/Disciplinas";
+import Registrar from "./pages/student/Registrar";
+import Historico from "./pages/student/Historico";
+import Perfil from "./pages/profile/Perfil";
 
 export default function App() {
   return (
@@ -22,6 +23,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Register />} />
       </Route>
+
+      <Route path="/convite/:token" element={<Convite />} />
 
       <Route element={<ProtectedRoute papel="professor" />}>
         <Route path="/professor" element={<ProfessorLayout />}>
